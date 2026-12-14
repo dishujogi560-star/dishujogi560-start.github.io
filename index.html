@@ -247,6 +247,24 @@
     <button id="runnerStartBtn" class="btn-primary">Start Run</button>
   </div>
 </section>
+<section class="arcade-cabinet" id="play-parking" aria-label="Grid Park Mini-Game">
+  <div class="cabinet-header">
+    <h2>Grid Park (Level <span id="parkLevel">1</span>)</h2>
+    <div class="scoreboard">
+      <div>Status: <span id="parkStatus">Ready</span></div>
+      <div>Best: <span id="parkBest">0</span></div>
+    </div>
+  </div>
+
+  <canvas id="parkCanvas" width="600" height="340"></canvas>
+
+  <div class="controls-bar">
+    <span class="controls-hint">
+      Drive: <strong>↑ / W</strong> &amp; <strong>↓ / S</strong> · Steer: <strong>← / →</strong> or <strong>A / D</strong> · Brake: <strong>Space</strong>
+    </span>
+    <button id="parkStartBtn" class="btn-primary">Start Level</button>
+  </div>
+</section>
     <!-- Game Directory -->
     <section class="grid" aria-label="Featured games">
       <article class="game-card" data-genre="arcade">
@@ -674,6 +692,242 @@
 
   rStartBtn.addEventListener("click", start3DGame);
   renderer.render(scene, camera);
+</script>
+<script>
+  const pCanvas = document.getElementById("parkCanvas");
+  const pCtx = pCanvas.getContext("2d");
+  const pLevelEl = document.getElementById("parkLevel");
+  const pStatusEl = document.getElementById("parkStatus");
+  const pBestEl = document.getElementById("parkBest");
+  const pStartBtn = document.getElementById("parkStartBtn");
+
+  let parkLevel = 1;
+  let parkCleared = Number(localStorage.getItem("gridParkCleared")) || 0;
+  pBestEl.textContent = parkCleared;
+
+  let parkRunning = false;
+  let parkAnimId = null;
+  let parkTimeLeft = 25;
+  let lastTimestamp = 0;
+
+  const pKeys = { up: false, down: false, left: false, right: false, brake: false };
+
+  const car = {
+    x: 90,
+    y: 170,
+    w: 44,
+    h: 24,
+    angle: 0, // radians
+    speed: 0,
+    maxSpeed: 3.4,
+    accel: 0.14,
+    reverseAccel: 0.11,
+    friction: 0.045,
+    turnSpeed: 0.042
+  };
+
+  let spot = { x: 455, y: 135, w: 68, h: 70 };
+  let blocks = [];
+
+  function setupLevel(lvl) {
+    parkTimeLeft = Math.max(15, 28 - (lvl - 1) * 2);
+    pLevelEl.textContent = lvl;
+    pStatusEl.textContent = ${parkTimeLeft.toFixed(1)}s;
+
+    car.x = 85;
+    car.y = 170;
+    car.angle = 0;
+    car.speed = 0;
+
+    spot = {
+      x: 455,
+      y: lvl % 2 === 1 ? 135 : 65,
+      w: 70,
+      h: 72
+    };
+
+    blocks = [
+      { x: 250, y: 55, w: 48, h: 85 },
+      { x: 250, y: 205, w: 48, h: 85 }
+    ];
+
+    if (lvl >= 2) {
+      blocks.push({ x: 375, y: 145, w: 42, h: 55 });
+    }
+  }
+
+  function drawLot() {
+    pCtx.fillStyle = "#121622";
+    pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+
+    // Subtle asphalt grid
+    pCtx.strokeStyle = "rgba(255,255,255,0.04)";
+    pCtx.lineWidth = 1;
+    for (let x = 0; x < pCanvas.width; x += 30) {
+      pCtx.beginPath();
+      pCtx.moveTo(x, 0);
+      pCtx.lineTo(x, pCanvas.height);
+      pCtx.stroke();
+    }
+    for (let y = 0; y < pCanvas.height; y += 30) {
+      pCtx.beginPath();
+      pCtx.moveTo(0, y);
+      pCtx.lineTo(pCanvas.width, y);
+      pCtx.stroke();
+    }
+
+    // Parking target bay
+    pCtx.fillStyle = "rgba(0, 229, 255, 0.14)";
+    pCtx.fillRect(spot.x, spot.y, spot.w, spot.h);
+    pCtx.strokeStyle = "#00e5ff";
+    pCtx.lineWidth = 2;
+    pCtx.strokeRect(spot.x, spot.y, spot.w, spot.h);
+
+    pCtx.fillStyle = "#00e5ff";
+    pCtx.font = "bold 12px system-ui, sans-serif";
+    pCtx.textAlign = "center";
+    pCtx.fillText("PARK", spot.x + spot.w / 2, spot.y + spot.h / 2 + 4);
+
+    // Obstacles / parked blocks
+    pCtx.fillStyle = "#ff4d6d";
+    blocks.forEach((b) => {
+      pCtx.fillRect(b.x, b.y, b.w, b.h);
+    });
+  }
+
+  function drawCar() {
+    pCtx.save();
+    pCtx.translate(car.x, car.y);
+    pCtx.rotate(car.angle);
+
+    pCtx.fillStyle = "#7c5cff";
+    pCtx.fillRect(-car.w / 2, -car.h / 2, car.w, car.h);
+
+    // Windshield / front indicator
+    pCtx.fillStyle = "#f3f5f9";
+    pCtx.fillRect(car.w / 2 - 11, -car.h / 2 + 4, 7, car.h - 8);
+
+    pCtx.restore();
+  }
+
+  function hitWallOrBlock() {
+    const pad = 14;
+    if (car.x < pad || car.x > pCanvas.width - pad || car.y < pad || car.y > pCanvas.height - pad) {
+      return true;
+    }
+    return blocks.some(
+      (b) =>
+        car.x + 15 > b.x &&
+        car.x - 15 < b.x + b.w &&
+        car.y + 11 > b.y &&
+        car.y - 11 < b.y + b.h
+    );
+  }
+
+  function isParkedCleanly() {
+    const insideX = car.x - 16 > spot.x && car.x + 16 < spot.x + spot.w;
+    const insideY = car.y - 11 > spot.y && car.y + 11 < spot.y + spot.h;
+    const slowEnough = Math.abs(car.speed) < 0.25;
+    return insideX && insideY && slowEnough;
+  }
+
+  function endParking(won, reason) {
+    parkRunning = false;
+    cancelAnimationFrame(parkAnimId);
+
+    if (won) {
+      parkCleared += 1;
+      localStorage.setItem("gridParkCleared", parkCleared);
+      pBestEl.textContent = parkCleared;
+      parkLevel += 1;
+      pStatusEl.textContent = "Parked!";
+      pStartBtn.textContent = Next Level (${parkLevel});
+    } else {
+      pStatusEl.textContent = reason;
+      pStartBtn.textContent = "Retry Level";
+    }
+  }
+
+  function stepParking(ts) {
+    if (!parkRunning) return;
+    if (!lastTimestamp) lastTimestamp = ts;
+    const dt = Math.min((ts - lastTimestamp) / 1000, 0.1);
+    lastTimestamp = ts;
+
+    parkTimeLeft -= dt;
+    pStatusEl.textContent = ${Math.max(0, parkTimeLeft).toFixed(1)}s;
+    if (parkTimeLeft <= 0) {
+      endParking(false, "Time Up");
+      return;
+    }
+
+    if (pKeys.up) car.speed = Math.min(car.maxSpeed, car.speed + car.accel);
+    else if (pKeys.down) car.speed = Math.max(-car.maxSpeed * 0.65, car.speed - car.reverseAccel);
+    else {
+      if (Math.abs(car.speed) < car.friction) car.speed = 0;
+      else car.speed -= Math.sign(car.speed) * car.friction;
+    }
+
+    if (pKeys.brake) {
+      car.speed *= 0.82;
+      if (Math.abs(car.speed) < 0.05) car.speed = 0;
+    }
+
+    if (Math.abs(car.speed) > 0.04) {
+      const dir = car.speed >= 0 ? 1 : -1;
+      if (pKeys.left) car.angle -= car.turnSpeed * dir;
+      if (pKeys.right) car.angle += car.turnSpeed * dir;
+    }
+
+    car.x += Math.cos(car.angle) * car.speed;
+    car.y += Math.sin(car.angle) * car.speed;
+
+    if (hitWallOrBlock()) {
+      endParking(false, "Crashed");
+      return;
+    }
+
+    if (isParkedCleanly()) {
+      endParking(true, "Parked!");
+      return;
+    }
+
+    drawLot();
+    drawCar();
+    parkAnimId = requestAnimationFrame(stepParking);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key) && parkRunning) {
+      e.preventDefault();
+    }
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") pKeys.up = true;
+    if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") pKeys.down = true;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") pKeys.left = true;
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") pKeys.right = true;
+    if (e.key === " ") pKeys.brake = true;
+  });
+
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") pKeys.up = false;
+    if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") pKeys.down = false;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") pKeys.left = false;
+    if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") pKeys.right = false;
+    if (e.key === " ") pKeys.brake = false;
+  });
+
+  pStartBtn.addEventListener("click", () => {
+    setupLevel(parkLevel);
+    lastTimestamp = 0;
+    parkRunning = true;
+    pStartBtn.textContent = "Restart Level";
+    cancelAnimationFrame(parkAnimId);
+    parkAnimId = requestAnimationFrame(stepParking);
+  });
+
+  setupLevel(parkLevel);
+  drawLot();
+  drawCar();
 </script>
 </body>
 </html>

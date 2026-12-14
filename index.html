@@ -463,7 +463,8 @@
   const rBestEl = document.getElementById("runnerBest");
   const rStartBtn = document.getElementById("runnerStartBtn");
 
-  const lanes = [170, 300, 430]; // 3 track lanes (X centers)
+  // 3 lanes normalized from -1 (left) to +1 (right)
+  const laneOffsets = [-0.62, 0, 0.62];
   let currentLane = 1;
   let runnerScore = 0;
   let runnerBest = Number(localStorage.getItem("trackRushBest")) || 0;
@@ -474,73 +475,143 @@
   let runnerFrames = 0;
   let obstaclesList = [];
 
+  // Depth t: 0 = far horizon, 1 = near player
+  const horizonY = 65;
+  const playerT = 0.86;
+
   const runner = {
-    x: lanes[1],
-    y: rCanvas.height - 70,
-    baseY: rCanvas.height - 70,
+    lanePos: 0, // smooth interpolated value
+    jumpLift: 0,
     vy: 0,
-    gravity: 0.75,
-    jumpPower: -13,
+    gravity: 0.0042,
+    jumpImpulse: 0.052,
     isJumping: false,
     rollTimer: 0
   };
 
-  function drawTracks() {
-    rCtx.fillStyle = "#0b0e17";
-    rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
-
-    // Road/track bed
-    rCtx.fillStyle = "#181d2c";
-    rCtx.fillRect(110, 0, 380, rCanvas.height);
-
-    // Lane dividers
-    rCtx.strokeStyle = "#323b54";
-    rCtx.setLineDash([14, 14]);
-    rCtx.lineWidth = 2;
-    [235, 365].forEach((xPos) => {
-      rCtx.beginPath();
-      rCtx.moveTo(xPos, 0);
-      rCtx.lineTo(xPos, rCanvas.height);
-      rCtx.stroke();
-    });
-    rCtx.setLineDash([]);
+  function project(laneVal, t, lift = 0) {
+    const centerX = rCanvas.width / 2;
+    const baseY = horizonY + (rCanvas.height - horizonY) * t;
+    const halfRoadWidth = 42 + t * 235;
+    return {
+      x: centerX + laneVal * halfRoadWidth,
+      y: baseY - lift * (18 + t * 70),
+      scale: 0.25 + t * 1.15
+    };
   }
 
-  function drawRunner() {
-    const isRolling = runner.rollTimer > 0;
-    const w = 32;
-    const h = isRolling ? 20 : 36;
-    const drawY = isRolling ? runner.y + 16 : runner.y;
+  function drawPseudo3DTracks() {
+    // Sky / background gradient
+    const sky = rCtx.createLinearGradient(0, 0, 0, rCanvas.height);
+    sky.addColorStop(0, "#070912");
+    sky.addColorStop(0.45, "#15192b");
+    sky.addColorStop(1, "#0b0e17");
+    rCtx.fillStyle = sky;
+    rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
 
+    // Horizon glow line
+    rCtx.strokeStyle = "rgba(0, 229, 255, 0.28)";
+    rCtx.lineWidth = 2;
+    rCtx.beginPath();
+    rCtx.moveTo(0, horizonY);
+    rCtx.lineTo(rCanvas.width, horizonY);
+    rCtx.stroke();
+
+    // Road trapezoid
+    const topLeft = project(-1.05, 0);
+    const topRight = project(1.05, 0);
+    const botRight = project(1.05, 1);
+    const botLeft = project(-1.05, 1);
+
+    rCtx.fillStyle = "#181d2f";
+    rCtx.beginPath();
+    rCtx.moveTo(topLeft.x, topLeft.y);
+    rCtx.lineTo(topRight.x, topRight.y);
+    rCtx.lineTo(botRight.x, botRight.y);
+    rCtx.lineTo(botLeft.x, botLeft.y);
+    rCtx.closePath();
+    rCtx.fill();
+
+    // Moving perspective stripes for speed feel
+    const stripeOffset = (runnerFrames * 0.03) % 0.2;
+    for (let s = 0; s < 6; s++) {
+      const tLine = Math.min(1, s * 0.2 + stripeOffset);
+      const lStart = project(-1.05, tLine);
+      const lEnd = project(1.05, tLine);
+      rCtx.strokeStyle = "rgba(255,255,255,0.06)";
+      rCtx.lineWidth = 1 + tLine * 2;
+      rCtx.beginPath();
+      rCtx.moveTo(lStart.x, lStart.y);
+      rCtx.lineTo(lEnd.x, lEnd.y);
+      rCtx.stroke();
+    }
+
+    // Lane dividers (-0.31 and +0.31)
+    [-0.31, 0.31].forEach((div) => {
+      const pTop = project(div, 0);
+      const pBot = project(div, 1);
+      rCtx.strokeStyle = "#394363";
+      rCtx.lineWidth = 2;
+      rCtx.beginPath();
+      rCtx.moveTo(pTop.x, pTop.y);
+      rCtx.lineTo(pBot.x, pBot.y);
+      rCtx.stroke();
+    });
+  }
+
+  function drawPseudo3DRunner() {
+    const p = project(runner.lanePos, playerT, runner.jumpLift);
+    const isRolling = runner.rollTimer > 0;
+    const w = 34 * p.scale;
+    const h = (isRolling ? 20 : 38) * p.scale;
+    const yOffset = isRolling ? 12 * p.scale : 24 * p.scale;
+
+    // Ground shadow
+    const ground = project(runner.lanePos, playerT, 0);
+    rCtx.fillStyle = "rgba(0, 0, 0, 0.45)";
+    rCtx.beginPath();
+    rCtx.ellipse(ground.x, ground.y + 4, w * 0.65, 6 * p.scale, 0, 0, Math.PI * 2);
+    rCtx.fill();
+
+    // Runner body
     rCtx.fillStyle = isRolling ? "#00e5ff" : "#7c5cff";
-    rCtx.fillRect(runner.x - w / 2, drawY, w, h);
+    rCtx.fillRect(p.x - w / 2, p.y - yOffset, w, h);
+
+    // Visor / highlight
+    rCtx.fillStyle = "#f3f5f9";
+    rCtx.fillRect(p.x - w * 0.3, p.y - yOffset + 5 * p.scale, w * 0.6, 5 * p.scale);
   }
 
   function spawnRunnerObstacle() {
     const laneIdx = Math.floor(Math.random() * 3);
-    // "high" barrier = roll/duck under, "low" barrier = jump over
     const type = Math.random() < 0.35 ? "high" : "low";
     obstaclesList.push({
-      lane: laneIdx,
-      x: lanes[laneIdx],
-      y: -30,
-      w: 44,
-      h: type === "high" ? 18 : 26,
-      type: type,
-      speed: 4.5 + Math.min(runnerScore * 0.04, 5)
+      laneIdx,
+      t: 0.02,
+      type,
+      speed: 0.013 + Math.min(runnerScore * 0.00012, 0.014),
+      passed: false
     });
   }
 
-  function drawRunnerObstacles() {
-    obstaclesList.forEach((ob) => {
+  function drawPseudo3DObstacles() {
+    // Draw farthest first so near objects overlap cleanly
+    const sorted = [...obstaclesList].sort((a, b) => a.t - b.t);
+    sorted.forEach((ob) => {
+      const laneVal = laneOffsets[ob.laneIdx];
+      const lift = ob.type === "high" ? 0.42 : 0;
+      const p = project(laneVal, ob.t, lift);
+      const w = 48 * p.scale;
+      const h = (ob.type === "high" ? 18 : 28) * p.scale;
+      const topY = ob.type === "high" ? p.y - 24 * p.scale : p.y - h;
+
       rCtx.fillStyle = ob.type === "high" ? "#ffb703" : "#ff4d6d";
-      const yPos = ob.type === "high" ? ob.y - 14 : ob.y;
-      rCtx.fillRect(ob.x - ob.w / 2, yPos, ob.w, ob.h);
+      rCtx.fillRect(p.x - w / 2, topY, w, h);
     });
   }
 
   function runnerOverlay(title, sub) {
-    rCtx.fillStyle = "rgba(9, 11, 16, 0.78)";
+    rCtx.fillStyle = "rgba(9, 11, 16, 0.76)";
     rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
     rCtx.fillStyle = "#f3f5f9";
     rCtx.font = "bold 24px system-ui, sans-serif";
@@ -567,57 +638,50 @@
     if (!runnerActive) return;
     runnerFrames++;
 
-    // Smooth horizontal lane glide
-    const targetX = lanes[currentLane];
-    runner.x += (targetX - runner.x) * 0.25;
+    const targetLaneVal = laneOffsets[currentLane];
+    runner.lanePos += (targetLaneVal - runner.lanePos) * 0.25;
 
-    // Jump physics
     if (runner.isJumping) {
-      runner.y += runner.vy;
-      runner.vy += runner.gravity;
-      if (runner.y >= runner.baseY) {
-        runner.y = runner.baseY;
+      runner.jumpLift += runner.vy;
+      runner.vy -= runner.gravity;
+      if (runner.jumpLift <= 0) {
+        runner.jumpLift = 0;
         runner.vy = 0;
         runner.isJumping = false;
       }
     }
 
-    if (runner.rollTimer > 0) {
-      runner.rollTimer--;
-    }
+    if (runner.rollTimer > 0) runner.rollTimer--;
 
-    if (runnerFrames % 55 === 0) {
+    if (runnerFrames % 48 === 0) {
       spawnRunnerObstacle();
     }
 
-    const rHeight = runner.rollTimer > 0 ? 20 : 36;
-    const rTop = runner.rollTimer > 0 ? runner.y + 16 : runner.y;
-    const rBottom = rTop + rHeight;
-
     for (let i = obstaclesList.length - 1; i >= 0; i--) {
       const ob = obstaclesList[i];
-      ob.y += ob.speed;
+      ob.t += ob.speed;
 
-      const obTop = ob.type === "high" ? ob.y - 14 : ob.y;
-      const obBottom = obTop + ob.h;
-      const sameLane = Math.abs(runner.x - ob.x) < 28;
-      const overlapY = rBottom > obTop && rTop < obBottom;
-
-      if (sameLane && overlapY) {
-        runnerGameOver();
-        return;
+      // Check collision near player depth
+      if (Math.abs(ob.t - playerT) < 0.045) {
+        const sameLane = Math.abs(runner.lanePos - laneOffsets[ob.laneIdx]) < 0.22;
+        const hitLow = ob.type === "low" && runner.jumpLift < 0.25;
+        const hitHigh = ob.type === "high" && runner.rollTimer === 0;
+        if (sameLane && (hitLow || hitHigh)) {
+          runnerGameOver();
+          return;
+        }
       }
 
-      if (ob.y > rCanvas.height + 40) {
+      if (ob.t > 1.08) {
         obstaclesList.splice(i, 1);
         runnerScore += 1;
         rScoreEl.textContent = runnerScore;
       }
     }
 
-    drawTracks();
-    drawRunnerObstacles();
-    drawRunner();
+    drawPseudo3DTracks();
+    drawPseudo3DObstacles();
+    drawPseudo3DRunner();
     runnerAnimId = requestAnimationFrame(updateRunner);
   }
 
@@ -628,7 +692,7 @@
     } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
       currentLane = Math.min(2, currentLane + 1);
     } else if ((e.key === "ArrowUp" || e.key === "w" || e.key === "W") && !runner.isJumping) {
-      runner.vy = runner.jumpPower;
+      runner.vy = runner.jumpImpulse;
       runner.isJumping = true;
       runner.rollTimer = 0;
     } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
@@ -641,8 +705,8 @@
     runnerFrames = 0;
     currentLane = 1;
     obstaclesList = [];
-    runner.x = lanes[1];
-    runner.y = runner.baseY;
+    runner.lanePos = laneOffsets[1];
+    runner.jumpLift = 0;
     runner.vy = 0;
     runner.isJumping = false;
     runner.rollTimer = 0;
@@ -654,9 +718,9 @@
   }
 
   rStartBtn.addEventListener("click", startRunnerGame);
-  drawTracks();
-  drawRunner();
-  runnerOverlay("READY TO RUN", "Click Start Run · Arrows / WASD to dodge");
+  drawPseudo3DTracks();
+  drawPseudo3DRunner();
+  runnerOverlay("READY TO RUN", "Pseudo-3D Track · Arrows / WASD to dodge");
 </script>
 </body>
 </html>

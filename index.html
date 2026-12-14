@@ -732,7 +732,7 @@
   function setupLevel(lvl) {
     parkTimeLeft = Math.max(15, 28 - (lvl - 1) * 2);
     pLevelEl.textContent = lvl;
-    pStatusEl.textContent = ${parkTimeLeft.toFixed(1)}s;
+    pStatusEl.textContent = `${parkTimeLeft.toFixed(1)}s`;
 
     car.x = 85;
     car.y = 170;

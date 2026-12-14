@@ -229,7 +229,24 @@
         <button id="startBtn" class="btn-primary">Start Game</button>
       </div>
     </section>
+<section class="arcade-cabinet" id="play-track-rush" aria-label="Track Rush Endless Runner">
+  <div class="cabinet-header">
+    <h2>Track Rush (3-Lane Runner)</h2>
+    <div class="scoreboard">
+      <div>Score: <span id="runnerScore">0</span></div>
+      <div>Best: <span id="runnerBest">0</span></div>
+    </div>
+  </div>
 
+  <canvas id="runnerCanvas" width="600" height="340"></canvas>
+
+  <div class="controls-bar">
+    <span class="controls-hint">
+      Lanes: <strong>← / →</strong> or <strong>A / D</strong> · Jump: <strong>↑ / W</strong> · Roll: <strong>↓ / S</strong>
+    </span>
+    <button id="runnerStartBtn" class="btn-primary">Start Run</button>
+  </div>
+</section>
     <!-- Game Directory -->
     <section class="grid" aria-label="Featured games">
       <article class="game-card" data-genre="arcade">
@@ -439,5 +456,207 @@
     drawPlayer();
     drawOverlayMessage("READY TO LAUNCH", "Click Start Game and use Arrow Keys or A/D");
   </script>
+  <script>
+  const rCanvas = document.getElementById("runnerCanvas");
+  const rCtx = rCanvas.getContext("2d");
+  const rScoreEl = document.getElementById("runnerScore");
+  const rBestEl = document.getElementById("runnerBest");
+  const rStartBtn = document.getElementById("runnerStartBtn");
+
+  const lanes = [170, 300, 430]; // 3 track lanes (X centers)
+  let currentLane = 1;
+  let runnerScore = 0;
+  let runnerBest = Number(localStorage.getItem("trackRushBest")) || 0;
+  rBestEl.textContent = runnerBest;
+
+  let runnerActive = false;
+  let runnerAnimId = null;
+  let runnerFrames = 0;
+  let obstaclesList = [];
+
+  const runner = {
+    x: lanes[1],
+    y: rCanvas.height - 70,
+    baseY: rCanvas.height - 70,
+    vy: 0,
+    gravity: 0.75,
+    jumpPower: -13,
+    isJumping: false,
+    rollTimer: 0
+  };
+
+  function drawTracks() {
+    rCtx.fillStyle = "#0b0e17";
+    rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+
+    // Road/track bed
+    rCtx.fillStyle = "#181d2c";
+    rCtx.fillRect(110, 0, 380, rCanvas.height);
+
+    // Lane dividers
+    rCtx.strokeStyle = "#323b54";
+    rCtx.setLineDash([14, 14]);
+    rCtx.lineWidth = 2;
+    [235, 365].forEach((xPos) => {
+      rCtx.beginPath();
+      rCtx.moveTo(xPos, 0);
+      rCtx.lineTo(xPos, rCanvas.height);
+      rCtx.stroke();
+    });
+    rCtx.setLineDash([]);
+  }
+
+  function drawRunner() {
+    const isRolling = runner.rollTimer > 0;
+    const w = 32;
+    const h = isRolling ? 20 : 36;
+    const drawY = isRolling ? runner.y + 16 : runner.y;
+
+    rCtx.fillStyle = isRolling ? "#00e5ff" : "#7c5cff";
+    rCtx.fillRect(runner.x - w / 2, drawY, w, h);
+  }
+
+  function spawnRunnerObstacle() {
+    const laneIdx = Math.floor(Math.random() * 3);
+    // "high" barrier = roll/duck under, "low" barrier = jump over
+    const type = Math.random() < 0.35 ? "high" : "low";
+    obstaclesList.push({
+      lane: laneIdx,
+      x: lanes[laneIdx],
+      y: -30,
+      w: 44,
+      h: type === "high" ? 18 : 26,
+      type: type,
+      speed: 4.5 + Math.min(runnerScore * 0.04, 5)
+    });
+  }
+
+  function drawRunnerObstacles() {
+    obstaclesList.forEach((ob) => {
+      rCtx.fillStyle = ob.type === "high" ? "#ffb703" : "#ff4d6d";
+      const yPos = ob.type === "high" ? ob.y - 14 : ob.y;
+      rCtx.fillRect(ob.x - ob.w / 2, yPos, ob.w, ob.h);
+    });
+  }
+
+  function runnerOverlay(title, sub) {
+    rCtx.fillStyle = "rgba(9, 11, 16, 0.78)";
+    rCtx.fillRect(0, 0, rCanvas.width, rCanvas.height);
+    rCtx.fillStyle = "#f3f5f9";
+    rCtx.font = "bold 24px system-ui, sans-serif";
+    rCtx.textAlign = "center";
+    rCtx.fillText(title, rCanvas.width / 2, rCanvas.height / 2 - 10);
+    rCtx.fillStyle = "#9aa3b8";
+    rCtx.font = "14px system-ui, sans-serif";
+    rCtx.fillText(sub, rCanvas.width / 2, rCanvas.height / 2 + 16);
+  }
+
+  function runnerGameOver() {
+    runnerActive = false;
+    cancelAnimationFrame(runnerAnimId);
+    if (runnerScore > runnerBest) {
+      runnerBest = runnerScore;
+      localStorage.setItem("trackRushBest", runnerBest);
+      rBestEl.textContent = runnerBest;
+    }
+    rStartBtn.textContent = "Run Again";
+    runnerOverlay("CRASHED!", `Score: ${runnerScore} — Click Run Again`);
+  }
+
+  function updateRunner() {
+    if (!runnerActive) return;
+    runnerFrames++;
+
+    // Smooth horizontal lane glide
+    const targetX = lanes[currentLane];
+    runner.x += (targetX - runner.x) * 0.25;
+
+    // Jump physics
+    if (runner.isJumping) {
+      runner.y += runner.vy;
+      runner.vy += runner.gravity;
+      if (runner.y >= runner.baseY) {
+        runner.y = runner.baseY;
+        runner.vy = 0;
+        runner.isJumping = false;
+      }
+    }
+
+    if (runner.rollTimer > 0) {
+      runner.rollTimer--;
+    }
+
+    if (runnerFrames % 55 === 0) {
+      spawnRunnerObstacle();
+    }
+
+    const rHeight = runner.rollTimer > 0 ? 20 : 36;
+    const rTop = runner.rollTimer > 0 ? runner.y + 16 : runner.y;
+    const rBottom = rTop + rHeight;
+
+    for (let i = obstaclesList.length - 1; i >= 0; i--) {
+      const ob = obstaclesList[i];
+      ob.y += ob.speed;
+
+      const obTop = ob.type === "high" ? ob.y - 14 : ob.y;
+      const obBottom = obTop + ob.h;
+      const sameLane = Math.abs(runner.x - ob.x) < 28;
+      const overlapY = rBottom > obTop && rTop < obBottom;
+
+      if (sameLane && overlapY) {
+        runnerGameOver();
+        return;
+      }
+
+      if (ob.y > rCanvas.height + 40) {
+        obstaclesList.splice(i, 1);
+        runnerScore += 1;
+        rScoreEl.textContent = runnerScore;
+      }
+    }
+
+    drawTracks();
+    drawRunnerObstacles();
+    drawRunner();
+    runnerAnimId = requestAnimationFrame(updateRunner);
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (!runnerActive) return;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+      currentLane = Math.max(0, currentLane - 1);
+    } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+      currentLane = Math.min(2, currentLane + 1);
+    } else if ((e.key === "ArrowUp" || e.key === "w" || e.key === "W") && !runner.isJumping) {
+      runner.vy = runner.jumpPower;
+      runner.isJumping = true;
+      runner.rollTimer = 0;
+    } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+      runner.rollTimer = 28;
+    }
+  });
+
+  function startRunnerGame() {
+    runnerScore = 0;
+    runnerFrames = 0;
+    currentLane = 1;
+    obstaclesList = [];
+    runner.x = lanes[1];
+    runner.y = runner.baseY;
+    runner.vy = 0;
+    runner.isJumping = false;
+    runner.rollTimer = 0;
+    rScoreEl.textContent = runnerScore;
+    rStartBtn.textContent = "Restart";
+    runnerActive = true;
+    cancelAnimationFrame(runnerAnimId);
+    updateRunner();
+  }
+
+  rStartBtn.addEventListener("click", startRunnerGame);
+  drawTracks();
+  drawRunner();
+  runnerOverlay("READY TO RUN", "Click Start Run · Arrows / WASD to dodge");
+</script>
 </body>
 </html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePlus Dental & Wellness Clinic | Modern Family Care</title>
+  <meta name="description" content="Trusted family dental and preventive healthcare clinic. Book appointments online or connect directly via WhatsApp." />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.18;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.15rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .info-item {
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .price-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+    }
+
+    /* Booking Box */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #99f6e4;
+      border-color: var(--primary);
+    }
+
+    /* Footer & Social SVG */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1e293b;
+      color: #fff;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .booking-wrap {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-badge">+</span>
+        <span>CarePlus Clinic</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Treatments</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#book">Appointment</a>
+      </nav>
+      <a href="#book" class="btn btn-primary">Book Visit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Open Mon–Sat • 9:30 AM – 8:00 PM</span>
+          <h1>Gentle, Modern Dental &amp; Family Healthcare You Can Trust</h1>
+          <p>Same-day consultations, painless dental care, and transparent treatment plans for families and working professionals.</p>
+          <div class="hero-actions">
+            <a href="#book" class="btn btn-primary">Book Appointment</a>
+            <a href="tel:+919999999999" class="btn btn-outline">Call Clinic: +91 99999 99999</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ 12+ Years Clinical Experience</span>
+            <span>✓ Digital X-Ray &amp; Sterile Care</span>
+            <span>✓ Instant WhatsApp Confirmation</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Quick Clinic Info</h3>
+          <p>Walk-ins welcome; priority slots for pre-booked visits.</p>
+          <div class="info-list">
+            <div class="info-item"><strong>Location:</strong> Sector 14 Market, Main Road</div>
+            <div class="info-item"><strong>Morning Slot:</strong> 9:30 AM – 1:30 PM</div>
+            <div class="info-item"><strong>Evening Slot:</strong> 4:30 PM – 8:00 PM</div>
+            <div class="info-item"><strong>Emergency Desk:</strong> Direct WhatsApp Support</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Key Treatments &amp; Consultations</h2>
+          <p>Clear guidance and upfront consultation pricing with zero hidden charges.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Dental Checkup &amp; Scaling</h3>
+            <p>Complete oral exam, ultrasonic plaque removal, and preventive hygiene plan.</p>
+            <span class="price-tag">Starting ₹499</span>
+          </article>
+          <article class="card">
+            <h3>Painless Root Canal &amp; Crowns</h3>
+            <p>Single-sitting precision endodontics with durable ceramic tooth restoration.</p>
+            <span class="price-tag">Consultation ₹300</span>
+          </article>
+          <article class="card">
+            <h3>General Family Health</h3>
+            <p>Routine blood pressure, diabetes screening, fever care, and preventive checkups.</p>
+            <span class="price-tag">Consultation ₹350</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="doctors" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-head">
+          <h2>Meet Your Specialists</h2>
+          <p>Experienced doctors focused on clear communication and patient comfort.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Dr. Ananya Sharma, BDS</h3>
+            <p>Senior Dental Surgeon • 12+ yrs experience in cosmetic &amp; restorative dentistry.</p>
+          </article>
+          <article class="card">
+            <h3>Dr. Rohit Verma, MBBS, MD</h3>
+            <p>Consultant Physician • Specializes in preventive medicine &amp; lifestyle care.</p>
+          </article>
+          <article class="card">
+            <h3>Dr. Meera Nair, MDS</h3>
+            <p>Orthodontist • Clear aligners, braces, and pediatric dental care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container booking-wrap">
+        <div>
+          <div class="section-head">
+            <h2>Request an Appointment</h2>
+            <p>Fill out your preferred slot—send directly to our clinic WhatsApp desk in one click.</p>
+          </div>
+          <div class="card">
+            <h3>Why Book Online?</h3>
+            <p>Skip waiting-room queues with confirmed time windows and pre-visit reminders on WhatsApp.</p>
+          </div>
+        </div>
+
+        <form class="card form-grid" id="bookingForm">
+          <div>
+            <label for="patientName">Patient Name</label>
+            <input type="text" id="patientName" placeholder="Enter your full name" required />
+          </div>
+          <div>
+            <label for="serviceType">Department / Service</label>
+            <select id="serviceType">
+              <option value="Dental Checkup & Scaling">Dental Checkup &amp; Scaling</option>
+              <option value="Root Canal / Tooth Pain">Root Canal / Tooth Pain</option>
+              <option value="General Physician Visit">General Physician Visit</option>
+              <option value="Braces / Aligners Consult">Braces / Aligners Consult</option>
+            </select>
+          </div>
+          <div>
+            <label for="visitSlot">Preferred Time Slot</label>
+            <select id="visitSlot">
+              <option value="Morning (9:30 AM – 1:30 PM)">Morning (9:30 AM – 1:30 PM)</option>
+              <option value="Evening (4:30 PM – 8:00 PM)">Evening (4:30 PM – 8:00 PM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes">Notes (Optional)</label>
+            <textarea id="notes" rows="2" placeholder="Any symptoms or preferred date"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Booking on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong>CarePlus Dental &amp; Wellness Clinic</strong>
+        <p style="font-size:0.88rem; color:#94a3b8;">© 2026 CarePlus Clinic • Demo Built with Clean HTML, CSS &amp; JS</p>
+      </div>
+
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-btn">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M20.5 3.5A11 11 0 0 0 3.4 16.8L2 22l5.4-1.4A11 11 0 1 0 20.5 3.5zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.2.8.9-3.1-.2-.3A9 9 0 1 1 12 20.5zm5-6.8c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-2.2-1.4 8.2 8.2 0 0 1-1.5-1.9c-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3 0-.1-.2-.2-.5-.3z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-btn">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zm4.2 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.8-3.3a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/>
+          </svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-btn">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.2 31.2 0 0 0 2 12a31.2 31.2 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 22 12a31.2 31.2 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("patientName").value.trim();
+      const service = document.getElementById("serviceType").value;
+      const slot = document.getElementById("visitSlot").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const text = `Hello CarePlus Clinic, I would like to book an appointment.%0AName: ${encodeURIComponent(name)}%0AService: ${encodeURIComponent(service)}%0ASlot: ${encodeURIComponent(slot)}${notes ? `%0ANotes: ${encodeURIComponent(notes)}` : ""}`;
+      window.open(`https://wa.me/919999999999?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>

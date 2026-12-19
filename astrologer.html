@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandit Hemant Vasisth | Jyotish & Vastu Kendra - Sirsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --bg-card: #11182d;
+      --bg-card-hover: #17203a;
+      --gold: #f5b942;
+      --gold-light: #ffe08a;
+      --text-main: #f4f6fb;
+      --text-muted: #b4bdd1;
+      --border: rgba(245, 185, 66, 0.22);
+      --whatsapp: #25d366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cinzel', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 13, 26, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d99416);
+      color: #0b1020;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 185, 66, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 185, 66, 0.12);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+      background:
+        radial-gradient(circle at top right, rgba(245, 185, 66, 0.14), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(83, 114, 255, 0.14), transparent 40%);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.08);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .info-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .info-pill strong {
+      display: block;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* Rashifal */
+    .rashi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .rashi-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.25s;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .rashi-btn .icon {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .rashi-btn span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .rashi-btn:hover,
+    .rashi-btn.active {
+      background: rgba(245, 185, 66, 0.16);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .rashi-btn.active span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .rashi-display {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 26px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .rashi-display h3 {
+      color: var(--gold);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .rashi-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    /* Services */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Kundli & Booking */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0a1021;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* About */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-points {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .about-points li {
+      margin-bottom: 8px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .timing-box {
+      background: rgba(245, 185, 66, 0.08);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .timing-box h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .timing-box p {
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    /* Testimonials */
+    .stars {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .client-name {
+      margin-top: 12px;
+      font-weight: 600;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #060913;
+      padding: 34px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        background: #090d1a;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 0;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .split-grid,
+      .about-box,
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">ॐ Pandit Hemant Vasisth</a>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#rashifal">Rashifal</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#kundli">Kundli Booking</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20consultation%20chahiye." target="_blank" class="btn btn-wa">WhatsApp</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">✨ Vedic Jyotish • Kundli Milan • Vastu Shastra</div>
+      <h1>Apne Jeevan Ki Sahi Disha Paayein<br /><span>Pandit Hemant Vasisth</span> Ke Saath</h1>
+      <p>Shadi-vivah, career, business, grah-dosh nivaran aur janam kundli vishleshan ke liye bharosemand Vedic jyotish margdarshan — ab Sirsa, Haryana me aur WhatsApp par.</p>
+      <div class="hero-btns">
+        <a href="#kundli" class="btn btn-gold">🪔 Kundli Book Karein</a>
+        <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20ji,%20mujhe%20appointment%20book%20karni%20hai." target="_blank" class="btn btn-wa">💬 WhatsApp: +91 94163 14351</a>
+      </div>
+
+      <div class="quick-info">
+        <div class="info-pill">
+          <strong>📍 Address</strong>
+          Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana
+        </div>
+        <div class="info-pill">
+          <strong>🌅 Subah Ka Samay</strong>
+          5:00 AM se 11:00 AM
+        </div>
+        <div class="info-pill">
+          <strong>🌇 Shaam Ka Samay</strong>
+          4:00 PM se 8:00 PM
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Rashifal -->
+  <section id="rashifal">
+    <div class="container">
+      <div class="section-head">
+        <h2>Aaj Ka Rashifal</h2>
+        <p>Apni rashi chunein aur jaanein aaj ka shubh sandesh, lucky color aur lucky number.</p>
+      </div>
+
+      <div class="rashi-grid" id="rashiGrid"></div>
+
+      <div class="rashi-display" id="rashiDisplay">
+        <h3 id="rashiTitle">♈ Mesh (Aries)</h3>
+        <p id="rashiText">Aaj naye kaam ki shuruaat ke liye din shubh hai. Parivaar ke saath samay achha guzrega aur ruke hue kaam poore hone ke yog hain.</p>
+        <div class="rashi-meta">
+          <span id="rashiColor">🎨 Lucky Color: Laal (Red)</span>
+          <span id="rashiNumber">🔢 Lucky Number: 9</span>
+          <span id="rashiUpay">🙏 Upay: Hanuman Chalisa ka paath karein</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Hamari Services</h2>
+        <p>Har samasya ka saral aur shastriya samadhan — Vedic parampara ke anusaar.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📜</div>
+          <h3>Janam Kundli & Vishleshan</h3>
+          <p>Aapke janam ke samay aur sthaan ke aadhar par poori kundli, dasha, yoga aur bhavishya ka vishleshan.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💍</div>
+          <h3>Kundli Milan (Vivah)</h3>
+          <p>Shadi se pehle 36 gun milan, manglik dosh jaanch aur sukhi vaivahik jeevan ke liye shubh muhurat.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <h3>Vastu Shastra Paramarsh</h3>
+          <p>Ghar, dukaan ya office ke liye sahi disha, positivity aur tarakki ke saral vastu upay.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💼</div>
+          <h3>Career & Business</h3>
+          <p>Naukri, vyapar me labh, promotion aur sahi faisla lene ke liye graho ki sthiti ka sahi margdarshan.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔱</div>
+          <h3>Puja, Havan & Dosh Nivaran</h3>
+          <p>Kaal Sarp Dosh, Pitra Dosh, Navgrah Shanti, Grih Pravesh aur sabhi shubh karmkand.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💎</div>
+          <h3>Ratna (Gemstone) Salah</h3>
+          <p>Aapki rashi aur kundli ke hisaab se kaunsa ratna shubh rahega, iski satik jankari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kundli Booking Form -->
+  <section id="kundli">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kundli & WhatsApp Booking</h2>
+        <p>Neeche apni details bharein — click karte hi aapka message seedha Pandit ji ke WhatsApp par khul jayega.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>Consultation Kaise Karein?</h3>
+          <p style="margin: 12px 0;">Aap seedha **Shiv Mandir, Gaushalla Mohalla (Sirsa)** par mil sakte hain ya phone/WhatsApp par apni kundli dikhwa sakte hain.</p>
+          <p style="margin-bottom: 10px;"><strong>📞 Call / WhatsApp:</strong> +91 94163 14351</p>
+          <p style="margin-bottom: 10px;"><strong>📍 Pata:</strong> Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
+          <p style="margin-bottom: 18px;"><strong>⏰ Samay:</strong> Subah 5:00 – 11:00 | Shaam 4:00 – 8:00</p>
+          <a href="tel:+919416314351" class="btn btn-outline">📞 Abhi Call Karein</a>
+        </div>
+
+        <form class="form-card" id="bookingForm" onsubmit="sendWhatsApp(event)">
+          <div class="form-group">
+            <label for="userName">Aapka Poora Naam *</label>
+            <input type="text" id="userName" placeholder="Jaise: Rahul Sharma" required />
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="dob">Janam Tithi (DOB) *</label>
+              <input type="date" id="dob" required />
+            </div>
+            <div class="form-group">
+              <label for="tob">Janam Samay (Time)</label>
+              <input type="time" id="tob" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label for="pob">Janam Sthan (City) *</label>
+              <input type="text" id="pob" placeholder="Jaise: Sirsa" required />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Chunein</label>
+              <select id="service">
+                <option value="Janam Kundli Vishleshan">Janam Kundli Vishleshan</option>
+                <option value="Kundli Milan (Vivah)">Kundli Milan (Vivah)</option>
+                <option value="Career / Business">Career / Business</option>
+                <option value="Vastu Shastra">Vastu Shastra</option>
+                <option value="Puja / Havan / Dosh Nivaran">Puja / Havan / Dosh Nivaran</option>
+                <option value="Shubh Muhurat">Shubh Muhurat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="question">Aapka Sawal / Samasya (Optional)</label>
+            <textarea id="question" rows="3" placeholder="Apna sawal ya pasandida slot (Subah/Shaam) likhein..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-wa" style="width: 100%;">
+            💬 WhatsApp Par Booking Bhejein
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <h2 style="color: var(--gold); margin-bottom: 12px;">Pandit Hemant Vasisth Ji Ke Baare Mein</h2>
+          <p style="color: var(--text-muted);">Sirsa, Haryana me Shiv Mandir, Gaushalla Mohalla ke paas sthit Pandit Hemant Vasisth ji varshon se Vedic jyotish, kundli milan, karmkand aur vastu shastra ke madhyam se logon ka sahi margdarshan kar rahe hain.</p>
+          <ul class="about-points">
+            <li>✔ Shuddh Vedic ganna aur satik bhavishya vishleshan</li>
+            <li>✔ Bina daraye saral aur prabhavi gharelu upay</li>
+            <li>✔ Vyaktigat (in-person) aur WhatsApp consultation suvidha</li>
+          </ul>
+        </div>
+        <div class="timing-box">
+          <h3>Darshan & Milan Samay</h3>
+          <p><strong>Subah:</strong> 5:00 AM se 11:00 AM</p>
+          <p><strong>Shaam:</strong> 4:00 PM se 8:00 PM</p>
+          <p><strong>Phone:</strong> +91 94163 14351</p>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h2>Shraddhaluon Ke Anubhav</h2>
+        <p>Jinhone Pandit ji se margdarshan aur upay paaye, unke vichar.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Meri behen ki shaadi ke liye kundli milan aur muhurat Pandit ji ne bahut hi achhe se dekha. Unke bataye upay kaafi saral aur asardaar rahe."</p>
+          <div class="client-name">— Amit Verma, Sirsa</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"Business me lagatar pareshani aa rahi thi. Pandit Hemant ji ke vastu sujhav aur grah shanti ke baad kaam me kaafi sudhar aaya."</p>
+          <div class="client-name">— Rajesh Bansal, Hisar</div>
+        </div>
+        <div class="card">
+          <div class="stars">★★★★★</div>
+          <p>"WhatsApp par hi meri kundli dekhkar bilkul sahi jankari di. Bina kisi dikhawe ke bilkul sachhi aur sahi salah milti hai."</p>
+          <div class="client-name">— Pooja Sharma, Fatehabad</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Pandit Hemant Vasisth</strong> • Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
+      <p style="margin-top: 6px;">📞 +91 94163 14351 | Morning: 5:00 – 11:00 | Evening: 4:00 – 8:00</p>
+      <p style="margin-top: 10px; font-size: 0.8rem;">© 2026 Pandit Hemant Vasisth. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20kundli%20dikhani%20hai." target="_blank" class="float-wa">
+    💬 WhatsApp Booking
+  </a>
+
+  <script>
+    const rashis = [
+      { id: "mesh", icon: "♈", name: "Mesh (Aries)", text: "Aaj naye kaam ki shuruaat ke liye din shubh hai. Parivaar ke saath samay achha guzrega aur ruke hue kaam poore hone ke yog hain.", color: "Laal (Red)", num: "9", upay: "Hanuman Chalisa ka paath karein" },
+      { id: "vrishabh", icon: "♉", name: "Vrishabh (Taurus)", text: "Aarthik sthiti majboot hogi. Office ya business me aapke kaam ki tareef hogi. Kharchon par thoda niyantran rakhein.", color: "Safed (White)", num: "6", upay: "Maa Lakshmi ko safed phool arpit karein" },
+      { id: "mithun", icon: "♊", name: "Mithun (Gemini)", text: "Doston aur rishtedaron ka poora sahyog milega. Koi achhi khabar mil sakti hai. Kisi se bina soche-samjhe vaada na karein.", color: "Hara (Green)", num: "5", upay: "Gaay ko hara chara khilayein" },
+      { id: "kark", icon: "♋", name: "Kark (Cancer)", text: "Mann shant rahega aur parivaar me khushiyan aayengi. Property ya naye vahan ke baare me sochne ke liye achha samay hai.", color: "Cream / Safed", num: "2", upay: "Shivling par jal chadhayein" },
+      { id: "singh", icon: "♌", name: "Singh (Leo)", text: "Aatmavishwas badhega. Samaj me maan-samman prapt hoga. Bada faisla lene se pehle bujurgon ki salah zaroor lein.", color: "Sonehri (Gold)", num: "1", upay: "Surya Dev ko jal arpit karein" },
+      { id: "kanya", icon: "♍", name: "Kanya (Virgo)", text: "Mehnat ka poora fal milega. Student aur job wale logon ke liye din laabhdayak hai. Sehat ka dhyan rakhein.", color: "Halka Hara", num: "4", upay: "Ganesh ji ko durva arpit karein" },
+      { id: "tula", icon: "♎", name: "Tula (Libra)", text: "Vyapar aur partnership me fayda hone ke yog hain. Rishton me mithas badhegi. Chhoti yatra shubh rahegi.", color: "Gulabi (Pink)", num: "7", upay: "Mandir me mithai ka daan karein" },
+      { id: "vrishchik", icon: "♏", name: "Vrishchik (Scorpio)", text: "Aapka dhairy aur samajhdari aapko badi safalta dilayegi. Gusse se bachein aur apne lakshya par dhyan dein.", color: "Maroon", num: "8", upay: "Hanuman ji ko sindoor chadhayein" },
+      { id: "dhanu", icon: "♐", name: "Dhanu (Sagittarius)", text: "Dharmik kaam me ruchi badhegi. Bhagya ka poora saath milega aur ruka hua paisa wapas mil sakta hai.", color: "Peela (Yellow)", num: "3", upay: "Vishnu ji ka smaran karein" },
+      { id: "makar", icon: "♑", name: "Makar (Capricorn)", text: "Kaamkaaj me vyastta rahegi, par parinaam shubh milenge. Naye sampark banenge jo aage chal kar fayda denge.", color: "Neela (Blue)", num: "8", upay: "Shani Dev ke naam ka deepak jalayein" },
+      { id: "kumbh", icon: "♒", name: "Kumbh (Aquarius)", text: "Nayi yojana par kaam karne ke liye sahi samay hai. Parivaar me kisi mangalik karyakram ki charcha ho sakti hai.", color: "Aasmani", num: "4", upay: "Peepal ke ped ke neeche jal chadhayein" },
+      { id: "meen", icon: "♓", name: "Meen (Pisces)", text: "Sakaratmak soch se sabhi kaam aasaan honge. Shiksha aur career me naye avsar milne ke yog hain.", color: "Kesariya / Peela", num: "3", upay: "Kela ya peeli cheez daan karein" }
+    ];
+
+    const rashiGrid = document.getElementById("rashiGrid");
+    rashis.forEach((r, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rashi-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<span class="icon">${r.icon}</span><span>${r.name.split(" ")[0]}</span>`;
+      btn.onclick = () => selectRashi(r, btn);
+      rashiGrid.appendChild(btn);
+    });
+
+    function selectRashi(r, activeBtn) {
+      document.querySelectorAll(".rashi-btn").forEach(b => b.classList.remove("active"));
+      activeBtn.classList.add("active");
+      document.getElementById("rashiTitle").textContent = `${r.icon} ${r.name}`;
+      document.getElementById("rashiText").textContent = r.text;
+      document.getElementById("rashiColor").textContent = `🎨 Lucky Color: ${r.color}`;
+      document.getElementById("rashiNumber").textContent = `🔢 Lucky Number: ${r.num}`;
+      document.getElementById("rashiUpay").textContent = `🙏 Upay: ${r.upay}`;
+    }
+
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const dob = document.getElementById("dob").value;
+      const tob = document.getElementById("tob").value || "Nahi bataya";
+      const pob = document.getElementById("pob").value.trim();
+      const service = document.getElementById("service").value;
+      const question = document.getElementById("question").value.trim() || "Kripya consultation ka samay batayein.";
+
+      const msg =
+`Namaste Pandit Hemant Vasisth ji,
+Mujhe ${service} ke liye booking karni hai.
+
+*Naam:* ${name}
+*Janam Tithi:* ${dob}
+*Janam Samay:* ${tob}
+*Janam Sthan:* ${pob}
+*Sawal:* ${question}`;
+
+      const url = `https://wa.me/919416314351?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>

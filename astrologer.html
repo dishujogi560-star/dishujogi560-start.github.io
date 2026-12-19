@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pandit Hemant Vasisth | Jyotish & Vastu Kendra - Sirsa</title>
+  <title>Pandit Hemant Vasisth | Jyotish &amp; Vastu Kendra - Sirsa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #090d1a;
@@ -409,6 +409,21 @@
       align-items: center;
     }
 
+    .guru-photo-wrap {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .guru-photo {
+      width: 136px;
+      height: 136px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
     .about-points {
       list-style: none;
       margin-top: 14px;
@@ -516,15 +531,15 @@
   <!-- Navbar -->
   <header>
     <div class="container nav">
-      <a href="#" class="brand">ॐ Pandit Hemant Vasisth</a>
-      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <a href="#" class="brand">&#2384; Pandit Hemant Vasisth</a>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#rashifal">Rashifal</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#kundli">Kundli Booking</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#testimonials">Reviews</a></li>
-        <li><a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20consultation%20chahiye." target="_blank" class="btn btn-wa">WhatsApp</a></li>
+        <li><a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20consultation%20chahiye." target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a></li>
       </ul>
     </div>
   </header>
@@ -532,25 +547,25 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="badge">✨ Vedic Jyotish • Kundli Milan • Vastu Shastra</div>
+      <div class="badge">&#10024; Vedic Jyotish &bull; Kundli Milan &bull; Vastu Shastra</div>
       <h1>Apne Jeevan Ki Sahi Disha Paayein<br /><span>Pandit Hemant Vasisth</span> Ke Saath</h1>
-      <p>Shadi-vivah, career, business, grah-dosh nivaran aur janam kundli vishleshan ke liye bharosemand Vedic jyotish margdarshan — ab Sirsa, Haryana me aur WhatsApp par.</p>
+      <p>Shadi-vivah, career, business, grah-dosh nivaran aur janam kundli vishleshan ke liye bharosemand Vedic jyotish margdarshan &mdash; ab Sirsa, Haryana me aur WhatsApp par.</p>
       <div class="hero-btns">
-        <a href="#kundli" class="btn btn-gold">🪔 Kundli Book Karein</a>
-        <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20ji,%20mujhe%20appointment%20book%20karni%20hai." target="_blank" class="btn btn-wa">💬 WhatsApp: +91 94163 14351</a>
+        <a href="#kundli" class="btn btn-gold">&#129700; Kundli Book Karein</a>
+        <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20ji,%20mujhe%20appointment%20book%20karni%20hai." target="_blank" rel="noopener noreferrer" class="btn btn-wa">&#128172; WhatsApp: +91 94163 14351</a>
       </div>
 
       <div class="quick-info">
         <div class="info-pill">
-          <strong>📍 Address</strong>
+          <strong>&#128205; Address</strong>
           Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana
         </div>
         <div class="info-pill">
-          <strong>🌅 Subah Ka Samay</strong>
+          <strong>&#127749; Subah Ka Samay</strong>
           5:00 AM se 11:00 AM
         </div>
         <div class="info-pill">
-          <strong>🌇 Shaam Ka Samay</strong>
+          <strong>&#127751; Shaam Ka Samay</strong>
           4:00 PM se 8:00 PM
         </div>
       </div>
@@ -568,12 +583,12 @@
       <div class="rashi-grid" id="rashiGrid"></div>
 
       <div class="rashi-display" id="rashiDisplay">
-        <h3 id="rashiTitle">♈ Mesh (Aries)</h3>
-        <p id="rashiText">Aaj naye kaam ki shuruaat ke liye din shubh hai. Parivaar ke saath samay achha guzrega aur ruke hue kaam poore hone ke yog hain.</p>
+        <h3 id="rashiTitle">&#9800; Mesh (Aries)</h3>
+        <p id="rashiText">Aaj naye kaam ki shuruaat ke liye din shubh hai.</p>
         <div class="rashi-meta">
-          <span id="rashiColor">🎨 Lucky Color: Laal (Red)</span>
-          <span id="rashiNumber">🔢 Lucky Number: 9</span>
-          <span id="rashiUpay">🙏 Upay: Hanuman Chalisa ka paath karein</span>
+          <span id="rashiColor">&#127912; Lucky Color: Laal (Red)</span>
+          <span id="rashiNumber">&#128290; Lucky Number: 9</span>
+          <span id="rashiUpay">&#128591; Upay: Hanuman Chalisa ka paath karein</span>
         </div>
       </div>
     </div>
@@ -584,37 +599,37 @@
     <div class="container">
       <div class="section-head">
         <h2>Hamari Services</h2>
-        <p>Har samasya ka saral aur shastriya samadhan — Vedic parampara ke anusaar.</p>
+        <p>Har samasya ka saral aur shastriya samadhan &mdash; Vedic parampara ke anusaar.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <div class="card-icon">📜</div>
-          <h3>Janam Kundli & Vishleshan</h3>
+          <div class="card-icon">&#128220;</div>
+          <h3>Janam Kundli &amp; Vishleshan</h3>
           <p>Aapke janam ke samay aur sthaan ke aadhar par poori kundli, dasha, yoga aur bhavishya ka vishleshan.</p>
         </div>
         <div class="card">
-          <div class="card-icon">💍</div>
+          <div class="card-icon">&#128141;</div>
           <h3>Kundli Milan (Vivah)</h3>
           <p>Shadi se pehle 36 gun milan, manglik dosh jaanch aur sukhi vaivahik jeevan ke liye shubh muhurat.</p>
         </div>
         <div class="card">
-          <div class="card-icon">🏠</div>
+          <div class="card-icon">&#127968;</div>
           <h3>Vastu Shastra Paramarsh</h3>
           <p>Ghar, dukaan ya office ke liye sahi disha, positivity aur tarakki ke saral vastu upay.</p>
         </div>
         <div class="card">
-          <div class="card-icon">💼</div>
-          <h3>Career & Business</h3>
+          <div class="card-icon">&#128188;</div>
+          <h3>Career &amp; Business</h3>
           <p>Naukri, vyapar me labh, promotion aur sahi faisla lene ke liye graho ki sthiti ka sahi margdarshan.</p>
         </div>
         <div class="card">
-          <div class="card-icon">🔱</div>
-          <h3>Puja, Havan & Dosh Nivaran</h3>
+          <div class="card-icon">&#128305;</div>
+          <h3>Puja, Havan &amp; Dosh Nivaran</h3>
           <p>Kaal Sarp Dosh, Pitra Dosh, Navgrah Shanti, Grih Pravesh aur sabhi shubh karmkand.</p>
         </div>
         <div class="card">
-          <div class="card-icon">💎</div>
+          <div class="card-icon">&#128142;</div>
           <h3>Ratna (Gemstone) Salah</h3>
           <p>Aapki rashi aur kundli ke hisaab se kaunsa ratna shubh rahega, iski satik jankari.</p>
         </div>
@@ -626,30 +641,30 @@
   <section id="kundli">
     <div class="container">
       <div class="section-head">
-        <h2>Kundli & WhatsApp Booking</h2>
-        <p>Neeche apni details bharein — click karte hi aapka message seedha Pandit ji ke WhatsApp par khul jayega.</p>
+        <h2>Kundli &amp; WhatsApp Booking</h2>
+        <p>Neeche apni details bharein &mdash; click karte hi aapka message seedha Pandit ji ke WhatsApp par khul jayega.</p>
       </div>
 
       <div class="split-grid">
         <div class="card">
           <h3>Consultation Kaise Karein?</h3>
-          <p style="margin: 12px 0;">Aap seedha **Shiv Mandir, Gaushalla Mohalla (Sirsa)** par mil sakte hain ya phone/WhatsApp par apni kundli dikhwa sakte hain.</p>
-          <p style="margin-bottom: 10px;"><strong>📞 Call / WhatsApp:</strong> +91 94163 14351</p>
-          <p style="margin-bottom: 10px;"><strong>📍 Pata:</strong> Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
-          <p style="margin-bottom: 18px;"><strong>⏰ Samay:</strong> Subah 5:00 – 11:00 | Shaam 4:00 – 8:00</p>
-          <a href="tel:+919416314351" class="btn btn-outline">📞 Abhi Call Karein</a>
+          <p style="margin: 12px 0;">Aap seedha <strong>Shiv Mandir, Gaushalla Mohalla (Sirsa)</strong> par mil sakte hain ya phone/WhatsApp par apni kundli dikhwa sakte hain.</p>
+          <p style="margin-bottom: 10px;"><strong>&#128222; Call / WhatsApp:</strong> +91 94163 14351</p>
+          <p style="margin-bottom: 10px;"><strong>&#128205; Pata:</strong> Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
+          <p style="margin-bottom: 18px;"><strong>&#9200; Samay:</strong> Subah 5:00 &ndash; 11:00 | Shaam 4:00 &ndash; 8:00</p>
+          <a href="tel:+919416314351" class="btn btn-outline">&#128222; Abhi Call Karein</a>
         </div>
 
         <form class="form-card" id="bookingForm" onsubmit="sendWhatsApp(event)">
           <div class="form-group">
-            <label for="userName">Aapka Poora Naam *</label>
-            <input type="text" id="userName" placeholder="Jaise: Rahul Sharma" required />
+            <label for="userName">Aapka Poora Naam</label>
+            <input type="text" id="userName" placeholder="Jaise: Rahul Sharma" />
           </div>
 
           <div class="row-2">
             <div class="form-group">
-              <label for="dob">Janam Tithi (DOB) *</label>
-              <input type="date" id="dob" required />
+              <label for="dob">Janam Tithi (DOB)</label>
+              <input type="date" id="dob" />
             </div>
             <div class="form-group">
               <label for="tob">Janam Samay (Time)</label>
@@ -659,8 +674,8 @@
 
           <div class="row-2">
             <div class="form-group">
-              <label for="pob">Janam Sthan (City) *</label>
-              <input type="text" id="pob" placeholder="Jaise: Sirsa" required />
+              <label for="pob">Janam Sthan (City)</label>
+              <input type="text" id="pob" placeholder="Jaise: Sirsa" />
             </div>
             <div class="form-group">
               <label for="service">Service Chunein</label>
@@ -681,7 +696,7 @@
           </div>
 
           <button type="submit" class="btn btn-wa" style="width: 100%;">
-            💬 WhatsApp Par Booking Bhejein
+            &#128172; WhatsApp Par Booking Bhejein
           </button>
         </form>
       </div>
@@ -693,25 +708,19 @@
     <div class="container">
       <div class="about-box">
         <div>
-          <!-- YAHAN photo wala div daalo -->
-          <div style="text-align:center; margin-bottom:16px;">
-            <img
-              src="pandit-hemant.jpeg"
-              alt="Pandit Hemant Vasisth"
-              style="width:130px; height:130px; object-fit:cover; object-position:top; border-radius:50%; border:3px solid #f5b942; box-shadow:0 8px 24px rgba(0,0,0,0.45);"
-            />
+          <div class="guru-photo-wrap">
+            <img src="pandit-hemant.jpeg" alt="Pandit Hemant Vasisth" class="guru-photo" />
           </div>
-
           <h2 style="color: var(--gold); margin-bottom: 12px;">Pandit Hemant Vasisth Ji Ke Baare Mein</h2>
           <p style="color: var(--text-muted);">Sirsa, Haryana me Shiv Mandir, Gaushalla Mohalla ke paas sthit Pandit Hemant Vasisth ji varshon se Vedic jyotish, kundli milan, karmkand aur vastu shastra ke madhyam se logon ka sahi margdarshan kar rahe hain.</p>
           <ul class="about-points">
-            <li>✔ Shuddh Vedic ganna aur satik bhavishya vishleshan</li>
-            <li>✔ Bina daraye saral aur prabhavi gharelu upay</li>
-            <li>✔ Vyaktigat (in-person) aur WhatsApp consultation suvidha</li>
+            <li>&#10004; Shuddh Vedic ganna aur satik bhavishya vishleshan</li>
+            <li>&#10004; Bina daraye saral aur prabhavi gharelu upay</li>
+            <li>&#10004; Vyaktigat (in-person) aur WhatsApp consultation suvidha</li>
           </ul>
         </div>
         <div class="timing-box">
-          <h3>Darshan & Milan Samay</h3>
+          <h3>Darshan &amp; Milan Samay</h3>
           <p><strong>Subah:</strong> 5:00 AM se 11:00 AM</p>
           <p><strong>Shaam:</strong> 4:00 PM se 8:00 PM</p>
           <p><strong>Phone:</strong> +91 94163 14351</p>
@@ -731,19 +740,19 @@
 
       <div class="grid-3">
         <div class="card">
-          <div class="stars">★★★★★</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p>"Meri behen ki shaadi ke liye kundli milan aur muhurat Pandit ji ne bahut hi achhe se dekha. Unke bataye upay kaafi saral aur asardaar rahe."</p>
-          <div class="client-name">— Amit Verma, Sirsa</div>
+          <div class="client-name">&mdash; Amit Verma, Sirsa</div>
         </div>
         <div class="card">
-          <div class="stars">★★★★★</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p>"Business me lagatar pareshani aa rahi thi. Pandit Hemant ji ke vastu sujhav aur grah shanti ke baad kaam me kaafi sudhar aaya."</p>
-          <div class="client-name">— Rajesh Bansal, Hisar</div>
+          <div class="client-name">&mdash; Rajesh Bansal, Hisar</div>
         </div>
         <div class="card">
-          <div class="stars">★★★★★</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p>"WhatsApp par hi meri kundli dekhkar bilkul sahi jankari di. Bina kisi dikhawe ke bilkul sachhi aur sahi salah milti hai."</p>
-          <div class="client-name">— Pooja Sharma, Fatehabad</div>
+          <div class="client-name">&mdash; Pooja Sharma, Fatehabad</div>
         </div>
       </div>
     </div>
@@ -752,61 +761,139 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p><strong>Pandit Hemant Vasisth</strong> • Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
-      <p style="margin-top: 6px;">📞 +91 94163 14351 | Morning: 5:00 – 11:00 | Evening: 4:00 – 8:00</p>
-      <p style="margin-top: 10px; font-size: 0.8rem;">© 2026 Pandit Hemant Vasisth. All Rights Reserved.</p>
+      <p><strong>Pandit Hemant Vasisth</strong> &bull; Gaushalla Mohalla, Shiv Mandir, Near Sushil M.C Home, Sirsa, Haryana</p>
+      <p style="margin-top: 6px;">&#128222; +91 94163 14351 | Morning: 5:00 &ndash; 11:00 | Evening: 4:00 &ndash; 8:00</p>
+      <p style="margin-top: 10px; font-size: 0.8rem;">&copy; 2026 Pandit Hemant Vasisth. All Rights Reserved.</p>
     </div>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20kundli%20dikhani%20hai." target="_blank" class="float-wa">
-    💬 WhatsApp Booking
+  <a href="https://wa.me/919416314351?text=Namaste%20Pandit%20Hemant%20Vasisth%20ji,%20mujhe%20kundli%20dikhani%20hai." target="_blank" rel="noopener noreferrer" class="float-wa">
+    &#128172; WhatsApp Booking
   </a>
 
   <script>
-    const rashis = [
-      { id: "mesh", icon: "♈", name: "Mesh (Aries)", text: "Aaj naye kaam ki shuruaat ke liye din shubh hai. Parivaar ke saath samay achha guzrega aur ruke hue kaam poore hone ke yog hain.", color: "Laal (Red)", num: "9", upay: "Hanuman Chalisa ka paath karein" },
-      { id: "vrishabh", icon: "♉", name: "Vrishabh (Taurus)", text: "Aarthik sthiti majboot hogi. Office ya business me aapke kaam ki tareef hogi. Kharchon par thoda niyantran rakhein.", color: "Safed (White)", num: "6", upay: "Maa Lakshmi ko safed phool arpit karein" },
-      { id: "mithun", icon: "♊", name: "Mithun (Gemini)", text: "Doston aur rishtedaron ka poora sahyog milega. Koi achhi khabar mil sakti hai. Kisi se bina soche-samjhe vaada na karein.", color: "Hara (Green)", num: "5", upay: "Gaay ko hara chara khilayein" },
-      { id: "kark", icon: "♋", name: "Kark (Cancer)", text: "Mann shant rahega aur parivaar me khushiyan aayengi. Property ya naye vahan ke baare me sochne ke liye achha samay hai.", color: "Cream / Safed", num: "2", upay: "Shivling par jal chadhayein" },
-      { id: "singh", icon: "♌", name: "Singh (Leo)", text: "Aatmavishwas badhega. Samaj me maan-samman prapt hoga. Bada faisla lene se pehle bujurgon ki salah zaroor lein.", color: "Sonehri (Gold)", num: "1", upay: "Surya Dev ko jal arpit karein" },
-      { id: "kanya", icon: "♍", name: "Kanya (Virgo)", text: "Mehnat ka poora fal milega. Student aur job wale logon ke liye din laabhdayak hai. Sehat ka dhyan rakhein.", color: "Halka Hara", num: "4", upay: "Ganesh ji ko durva arpit karein" },
-      { id: "tula", icon: "♎", name: "Tula (Libra)", text: "Vyapar aur partnership me fayda hone ke yog hain. Rishton me mithas badhegi. Chhoti yatra shubh rahegi.", color: "Gulabi (Pink)", num: "7", upay: "Mandir me mithai ka daan karein" },
-      { id: "vrishchik", icon: "♏", name: "Vrishchik (Scorpio)", text: "Aapka dhairy aur samajhdari aapko badi safalta dilayegi. Gusse se bachein aur apne lakshya par dhyan dein.", color: "Maroon", num: "8", upay: "Hanuman ji ko sindoor chadhayein" },
-      { id: "dhanu", icon: "♐", name: "Dhanu (Sagittarius)", text: "Dharmik kaam me ruchi badhegi. Bhagya ka poora saath milega aur ruka hua paisa wapas mil sakta hai.", color: "Peela (Yellow)", num: "3", upay: "Vishnu ji ka smaran karein" },
-      { id: "makar", icon: "♑", name: "Makar (Capricorn)", text: "Kaamkaaj me vyastta rahegi, par parinaam shubh milenge. Naye sampark banenge jo aage chal kar fayda denge.", color: "Neela (Blue)", num: "8", upay: "Shani Dev ke naam ka deepak jalayein" },
-      { id: "kumbh", icon: "♒", name: "Kumbh (Aquarius)", text: "Nayi yojana par kaam karne ke liye sahi samay hai. Parivaar me kisi mangalik karyakram ki charcha ho sakti hai.", color: "Aasmani", num: "4", upay: "Peepal ke ped ke neeche jal chadhayein" },
-      { id: "meen", icon: "♓", name: "Meen (Pisces)", text: "Sakaratmak soch se sabhi kaam aasaan honge. Shiksha aur career me naye avsar milne ke yog hain.", color: "Kesariya / Peela", num: "3", upay: "Kela ya peeli cheez daan karein" }
+    const rashiPools = {
+      mesh: [
+        { text: "Aaj naye kaam ki shuruaat ke liye din shubh hai. Parivaar ke saath samay achha guzrega aur ruke hue kaam poore hone ke yog hain.", color: "Laal (Red)", num: "9", upay: "Hanuman Chalisa ka paath karein" },
+        { text: "Career me tezi aayegi, par jaldbazi me faisla na lein. Senior ya guru ki salah se bada labh mil sakta hai.", color: "Kesariya", num: "1", upay: "Mangalwar/Shaniwar ko gud aur chana daan karein" },
+        { text: "Gusse par kabu rakhein. Purani udhari ya atka hua payment wapas aane ke sanket hain.", color: "Maroon", num: "7", upay: "Subah surya ko jal arpit karein" }
+      ],
+      vrishabh: [
+        { text: "Aarthik sthiti majboot hogi. Office ya business me aapke kaam ki tareef hogi. Kharchon par thoda niyantran rakhein.", color: "Safed (White)", num: "6", upay: "Maa Lakshmi ko safed phool arpit karein" },
+        { text: "Ghar-parivaar me shanti aur sukh rahega. Property ya savings se juda sahi faisla ho sakta hai.", color: "Cream", num: "2", upay: "Shivling par kachcha doodh aur jal chadhayein" },
+        { text: "Vani me mithas rakhein, rishton me bharosa badhega. Naye client ya deal se fayda dikh raha hai.", color: "Halka Neela", num: "5", upay: "Mandir me mishri ka bhog lagayein" }
+      ],
+      mithun: [
+        { text: "Doston aur rishtedaron ka poora sahyog milega. Koi achhi khabar mil sakti hai. Kisi se bina soche-samjhe vaada na karein.", color: "Hara (Green)", num: "5", upay: "Gaay ko hara chara khilayein" },
+        { text: "Communication aur marketing se jude logon ke liye din behtar hai. Pending kaam aage badhenge.", color: "Pista Green", num: "3", upay: "Ganesh ji ko modak arpit karein" },
+        { text: "Focus thoda bhatak sakta hai, isliye priority list banayein. Chhoti yatra se labh hoga.", color: "Halka Peela", num: "6", upay: "Tulsi ke paas deepak jalayein" }
+      ],
+      kark: [
+        { text: "Mann shant rahega aur parivaar me khushiyan aayengi. Property ya naye vahan ke baare me sochne ke liye achha samay hai.", color: "Cream / Safed", num: "2", upay: "Shivling par jal chadhayein" },
+        { text: "Emotional decisions se bachein. Maa ya ghar ke badon ka aashirwad aapke kaam banayega.", color: "Chandi / White", num: "7", upay: "Chawal ka daan zarooratmand ko karein" },
+        { text: "Naye contacts banenge. Health routine sudharne se energy level achha rahega.", color: "Halka Gulabi", num: "9", upay: "Om Namah Shivaya ka jaap karein" }
+      ],
+      singh: [
+        { text: "Aatmavishwas badhega. Samaj me maan-samman prapt hoga. Bada faisla lene se pehle bujurgon ki salah zaroor lein.", color: "Sonehri (Gold)", num: "1", upay: "Surya Dev ko jal arpit karein" },
+        { text: "Leadership role me aap chamkenge. Purane vivad sulajhne ke yog hain.", color: "Narangi (Orange)", num: "5", upay: "Gehu ya tambe ka daan karein" },
+        { text: "Kisi bhi agreement par sign karne se pehle shartein padhein. Sham ko achha samay guzrega.", color: "Laal", num: "3", upay: "Aditya Hridaya Stotra ya Surya mantra karein" }
+      ],
+      kanya: [
+        { text: "Mehnat ka poora fal milega. Student aur job wale logon ke liye din laabhdayak hai. Sehat ka dhyan rakhein.", color: "Halka Hara", num: "4", upay: "Ganesh ji ko durva arpit karein" },
+        { text: "Planning aur accounts ke kaam me accuracy rahegi. Kaam ka bojh thoda badh sakta hai.", color: "Firozi", num: "8", upay: "Mandir me paani ya phal daan karein" },
+        { text: "Nayi skill seekhne ke liye din achha hai. Budget ke andar reh kar kharch karein.", color: "Safed", num: "6", upay: "Gaay ko roti khilayein" }
+      ],
+      tula: [
+        { text: "Vyapar aur partnership me fayda hone ke yog hain. Rishton me mithas badhegi. Chhoti yatra shubh rahegi.", color: "Gulabi (Pink)", num: "7", upay: "Mandir me mithai ka daan karein" },
+        { text: "Balance banakar chalne se nuksan nahi hoga. Creative kaam me naye ideas aayenge.", color: "Safed", num: "6", upay: "Kanyaon ko kheer ya meetha khilayein" },
+        { text: "Pending meeting final ho sakti hai. Kisi purane dost se mulaqat man ko khush karegi.", color: "Halka Neela", num: "2", upay: "Mahalakshmi ashtakam ka paath karein" }
+      ],
+      vrishchik: [
+        { text: "Aapka dhairy aur samajhdari aapko badi safalta dilayegi. Gusse se bachein aur apne lakshya par dhyan dein.", color: "Maroon", num: "8", upay: "Hanuman ji ko sindoor chadhayein" },
+        { text: "Gupt shatru ya competitor se satark rahein. Research aur analysis me behtar result milega.", color: "Gehra Laal", num: "9", upay: "Sundarkand ya Hanuman Chalisa padhein" },
+        { text: "Achanak koi fayda ya relief mil sakta hai. Parivaar ke saath khul kar baat karein.", color: "Bhura (Brown)", num: "1", upay: "Lal kapde me til ya gud daan karein" }
+      ],
+      dhanu: [
+        { text: "Dharmik kaam me ruchi badhegi. Bhagya ka poora saath milega aur ruka hua paisa wapas mil sakta hai.", color: "Peela (Yellow)", num: "3", upay: "Vishnu ji ka smaran karein" },
+        { text: "Education, travel aur advisory se jude kaamon me pragati hogi. Guru ka aashirwad milega.", color: "Kesariya", num: "9", upay: "Kele ke paudhe ko jal chadhayein" },
+        { text: "Overconfidence se bachein. Naye project ka blueprint taiyar karne ka sahi waqt hai.", color: "Sonehri", num: "6", upay: "Peeli mithai ka daan karein" }
+      ],
+      makar: [
+        { text: "Kaamkaaj me vyastta rahegi, par parinaam shubh milenge. Naye sampark banenge jo aage chal kar fayda denge.", color: "Neela (Blue)", num: "8", upay: "Shani Dev ke naam ka deepak jalayein" },
+        { text: "Discipline aur consistency se bada target poora hoga. Job change ka vichar pakka ho sakta hai.", color: "Slate Grey", num: "4", upay: "Kale til ya tel ka daan karein" },
+        { text: "Zimmedariyan badhengi, par izzat bhi badhegi. Raat ko nind poori lein.", color: "Gehra Neela", num: "6", upay: "Hanuman ji aur Shani dev ka smaran karein" }
+      ],
+      kumbh: [
+        { text: "Nayi yojana par kaam karne ke liye sahi samay hai. Parivaar me kisi mangalik karyakram ki charcha ho sakti hai.", color: "Aasmani", num: "4", upay: "Peepal ke ped ke neeche jal chadhayein" },
+        { text: "Teamwork aur social network se fayda milega. Tech ya online kaam me achhi gati rahegi.", color: "Electric Blue", num: "8", upay: "Zarooratmand ko kapde ya chappal daan karein" },
+        { text: "Kharch thoda sambhal kar karein. Kisi purane vichar par dobara kaam shuru ho sakta hai.", color: "Halka Baingani", num: "7", upay: "Shiv parivaar ki pooja karein" }
+      ],
+      meen: [
+        { text: "Sakaratmak soch se sabhi kaam aasaan honge. Shiksha aur career me naye avsar milne ke yog hain.", color: "Kesariya / Peela", num: "3", upay: "Kela ya peeli cheez daan karein" },
+        { text: "Intuition kaafi strong rahega. Dharmik yatra ya satsang ka mauka mil sakta hai.", color: "Halka Peela", num: "7", upay: "Vishnu sahasranama ya Ram naam lein" },
+        { text: "Dhyan aur meditation se stress kam hoga. Kisi ki madad karne se man ko shanti milegi.", color: "Sea Green", num: "2", upay: "Chane ki daal mandir me daan karein" }
+      ]
+    };
+
+    const rashiMeta = [
+      { id: "mesh", icon: "&#9800;", name: "Mesh (Aries)" },
+      { id: "vrishabh", icon: "&#9801;", name: "Vrishabh (Taurus)" },
+      { id: "mithun", icon: "&#9802;", name: "Mithun (Gemini)" },
+      { id: "kark", icon: "&#9803;", name: "Kark (Cancer)" },
+      { id: "singh", icon: "&#9804;", name: "Singh (Leo)" },
+      { id: "kanya", icon: "&#9805;", name: "Kanya (Virgo)" },
+      { id: "tula", icon: "&#9806;", name: "Tula (Libra)" },
+      { id: "vrishchik", icon: "&#9807;", name: "Vrishchik (Scorpio)" },
+      { id: "dhanu", icon: "&#9808;", name: "Dhanu (Sagittarius)" },
+      { id: "makar", icon: "&#9809;", name: "Makar (Capricorn)" },
+      { id: "kumbh", icon: "&#9810;", name: "Kumbh (Aquarius)" },
+      { id: "meen", icon: "&#9811;", name: "Meen (Pisces)" }
     ];
 
+    function getDayIndex() {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      return Math.floor((now - start) / 86400000);
+    }
+
+    function getDailyRashi(id, idx) {
+      const pool = rashiPools[id];
+      return pool[(getDayIndex() + idx) % pool.length];
+    }
+
     const rashiGrid = document.getElementById("rashiGrid");
-    rashis.forEach((r, idx) => {
+    rashiMeta.forEach((m, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rashi-btn" + (idx === 0 ? " active" : "");
-      btn.innerHTML = `<span class="icon">${r.icon}</span><span>${r.name.split(" ")[0]}</span>`;
-      btn.onclick = () => selectRashi(r, btn);
+      btn.innerHTML = `<span class="icon">${m.icon}</span><span>${m.name.split(" ")[0]}</span>`;
+      btn.onclick = () => selectRashi(m, idx, btn);
       rashiGrid.appendChild(btn);
     });
 
-    function selectRashi(r, activeBtn) {
+    function selectRashi(meta, idx, activeBtn) {
       document.querySelectorAll(".rashi-btn").forEach(b => b.classList.remove("active"));
       activeBtn.classList.add("active");
-      document.getElementById("rashiTitle").textContent = `${r.icon} ${r.name}`;
-      document.getElementById("rashiText").textContent = r.text;
-      document.getElementById("rashiColor").textContent = `🎨 Lucky Color: ${r.color}`;
-      document.getElementById("rashiNumber").textContent = `🔢 Lucky Number: ${r.num}`;
-      document.getElementById("rashiUpay").textContent = `🙏 Upay: ${r.upay}`;
+      const entry = getDailyRashi(meta.id, idx);
+      const dateLabel = new Date().toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
+      document.getElementById("rashiTitle").innerHTML = `${meta.icon} ${meta.name} &mdash; ${dateLabel}`;
+      document.getElementById("rashiText").textContent = entry.text;
+      document.getElementById("rashiColor").textContent = `🎨 Lucky Color: ${entry.color}`;
+      document.getElementById("rashiNumber").textContent = `🔢 Lucky Number: ${entry.num}`;
+      document.getElementById("rashiUpay").textContent = `🙏 Upay: ${entry.upay}`;
     }
+
+    selectRashi(rashiMeta[0], 0, document.querySelector(".rashi-btn"));
 
     function sendWhatsApp(e) {
       e.preventDefault();
-      const name = document.getElementById("userName").value.trim();
-      const dob = document.getElementById("dob").value;
-      const tob = document.getElementById("tob").value || "Nahi bataya";
-      const pob = document.getElementById("pob").value.trim();
-      const service = document.getElementById("service").value;
-      const question = document.getElementById("question").value.trim() || "Kripya consultation ka samay batayein.";
+      const name = document.getElementById("userName")?.value.trim() || "Nahi bataya";
+      const dob = document.getElementById("dob")?.value || "Nahi bataya";
+      const tob = document.getElementById("tob")?.value || "Nahi bataya";
+      const pob = document.getElementById("pob")?.value.trim() || "Nahi bataya";
+      const service = document.getElementById("service")?.value || "Consultation";
+      const question = document.getElementById("question")?.value.trim() || "Kripya consultation ka samay batayein.";
 
       const msg =
 `Namaste Pandit Hemant Vasisth ji,
